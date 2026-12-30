@@ -1,0 +1,100 @@
+{
+  "databaseId": "ai-studio-android-pocketpi-563b79da-9410-438f-b2b4-8cb0d09ad09a",
+  "auth": {
+    "providers": ["google.com"]
+  },
+  "entities": {
+    "UserProfile": {
+      "path": "/users/{userId}",
+      "description": "Per-student profile, preferences, monthly cap, streak, and XP",
+      "fields": {
+        "userId": "string (owner uid, immutable)",
+        "displayName": "string (0..80)",
+        "email": "string (0..120)",
+        "campus": "string (0..100)",
+        "currency": "enum(INR,USD,EUR,GBP)",
+        "monthlyBudgetCap": "number (0..10000000)",
+        "resetDay": "int (1..28)",
+        "alertOverspend": "boolean",
+        "alertBills": "boolean",
+        "aiDigest": "boolean",
+        "xp": "int (0..10000000)",
+        "streakDays": "int (0..36500)",
+        "createdAt": "timestamp (immutable, <= request.time)",
+        "updatedAt": "timestamp (<= request.time)"
+      }
+    },
+    "TransactionItem": {
+      "path": "/users/{userId}/transactions/{txId}",
+      "description": "Individual student expense or income entry",
+      "fields": {
+        "userId": "string (owner uid, immutable)",
+        "description": "string (1..120)",
+        "category": "enum(Hostel,Canteen,Stationery,Transport,Entertainment,Subscriptions,Income,Other)",
+        "amount": "number (>0..10000000)",
+        "txType": "enum(EXPENSE,INCOME)",
+        "method": "enum(UPI,Cash,Card,Bank,Other)",
+        "date": "string (YYYY-MM-DD)",
+        "note": "string (0..300)",
+        "autoEntry": "boolean",
+        "createdAt": "timestamp (immutable, <= request.time)",
+        "updatedAt": "timestamp (<= request.time)"
+      }
+    },
+    "BudgetLimit": {
+      "path": "/users/{userId}/budgets/{budgetId}",
+      "description": "Monthly spending cap per expense category",
+      "fields": {
+        "userId": "string (owner uid, immutable)",
+        "category": "enum(Hostel,Canteen,Stationery,Transport,Entertainment,Subscriptions,Other)",
+        "monthlyLimit": "number (0..10000000)",
+        "createdAt": "timestamp (immutable, <= request.time)",
+        "updatedAt": "timestamp (<= request.time)"
+      }
+    },
+    "SavingsGoal": {
+      "path": "/users/{userId}/goals/{goalId}",
+      "description": "Student savings target and current progress",
+      "fields": {
+        "userId": "string (owner uid, immutable)",
+        "title": "string (1..80)",
+        "targetAmount": "number (>0..10000000)",
+        "savedAmount": "number (0..10000000)",
+        "targetDate": "string (0..20)",
+        "createdAt": "timestamp (immutable, <= request.time)",
+        "updatedAt": "timestamp (<= request.time)"
+      }
+    },
+    "RecurringBill": {
+      "path": "/users/{userId}/bills/{billId}",
+      "description": "Recurring hostel, subscription, or utility bill reminder",
+      "fields": {
+        "userId": "string (owner uid, immutable)",
+        "title": "string (1..80)",
+        "amount": "number (>0..10000000)",
+        "dueDay": "int (1..31)",
+        "frequency": "enum(Monthly,Weekly,Yearly)",
+        "category": "enum(Hostel,Canteen,Stationery,Transport,Entertainment,Subscriptions,Other)",
+        "paidMonth": "string (0..10, e.g. 2026-12)",
+        "createdAt": "timestamp (immutable, <= request.time)",
+        "updatedAt": "timestamp (<= request.time)"
+      }
+    },
+    "ChallengeItem": {
+      "path": "/users/{userId}/challenges/{challengeId}",
+      "description": "Micro-savings streak challenge and daily check-in tracker",
+      "fields": {
+        "userId": "string (owner uid, immutable)",
+        "title": "string (1..80)",
+        "subtitle": "string (0..160)",
+        "currentProgress": "int (0..3650)",
+        "targetProgress": "int (1..3650)",
+        "rewardAmount": "number (0..1000000)",
+        "rewardXp": "int (0..100000)",
+        "lastCheckInDate": "string (0..20)",
+        "createdAt": "timestamp (immutable, <= request.time)",
+        "updatedAt": "timestamp (<= request.time)"
+      }
+    }
+  }
+}

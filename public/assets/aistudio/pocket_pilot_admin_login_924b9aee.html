@@ -1,0 +1,250 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login — Pocket Pilot – Penny Paths</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'emerald-brand': '#059669',
+        'emerald-tint': '#ECFDF5',
+        'blue-accent': '#2563EB',
+        'blue-tint': '#EFF6FF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'navy-anchor': '#0F2544',
+        'light-primary': '#001028',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F2544',
+        'light-on-primary-container': '#D6E3FF',
+        'light-secondary': '#006C4A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#82F5C1',
+        'light-on-secondary-container': '#003825',
+        'light-tertiary': '#003EA8',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#DBE1FF',
+        'light-on-tertiary-container': '#00174B',
+        'light-error': '#BF0715',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000B',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#F8F9FF',
+        'light-surface-dim': '#CBDBF5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#0B1C30',
+        'light-surface-variant': '#E1E2EB',
+        'light-on-surface-variant': '#44474E',
+        'light-outline': '#74777E',
+        'light-outline-variant': '#C4C6CF',
+        'light-inverse-surface': '#213145',
+        'light-inverse-on-surface': '#EAF1FF',
+        'light-inverse-primary': '#B3C7EE',
+        'dark-primary': '#B3C7EE',
+        'dark-on-primary': '#1C3150',
+        'dark-primary-container': '#0F2544',
+        'dark-on-primary-container': '#D6E3FF',
+        'dark-secondary': '#68DBA9',
+        'dark-on-secondary': '#003825',
+        'dark-secondary-container': '#25A475',
+        'dark-on-secondary-container': '#002114',
+        'dark-tertiary': '#B4C5FF',
+        'dark-on-tertiary': '#002A78',
+        'dark-tertiary-container': '#002060',
+        'dark-on-tertiary-container': '#DBE1FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000B',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#031427',
+        'dark-surface-dim': '#031427',
+        'dark-surface-bright': '#2A3A4F',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#D3E4FE',
+        'dark-surface-variant': '#44474E',
+        'dark-on-surface-variant': '#C4C6CF',
+        'dark-outline': '#8E9098',
+        'dark-outline-variant': '#44474E',
+        'dark-inverse-surface': '#D3E4FE',
+        'dark-inverse-on-surface': '#213145',
+        'dark-inverse-primary': '#4B5F81',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-primary text-light-on-primary font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col justify-between p-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Security Bar -->
+    <header class="max-w-[1200px] w-full mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-secondary text-light-on-secondary shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shield_person</span>
+        </span>
+        <div>
+          <span class="font-headline text-title-lg text-light-on-primary leading-none block">Pocket Pilot</span>
+          <span class="font-label text-label-sm text-light-secondary-container leading-none block mt-1">Admin Operations Console</span>
+        </div>
+      </div>
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm border border-light-on-primary-container/20">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">lock</span>
+        <span>Protected Portal</span>
+      </span>
+    </header>
+
+    <!-- Centered Admin Sign-In Card -->
+    <main class="flex-1 flex items-center justify-center py-gutter-xl">
+      <section class="w-full max-w-md bg-light-surface-container-lowest text-light-on-surface rounded-xl border border-light-outline-variant/60 shadow-xl p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-1">
+          <span class="inline-flex self-start items-center gap-1 px-2.5 py-0.5 rounded-full bg-blue-tint text-light-tertiary font-label text-label-sm mb-2">
+            Internal Access Only
+          </span>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Admin Sign In</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant">Authenticate with your Pocket Pilot operations account and 6-digit authenticator code.</p>
+        </div>
+
+        <form id="admin-login-form" class="flex flex-col gap-gutter-md">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-light-on-surface">Admin email</span>
+            <input type="email" required value="ops.lead@pocketpilot.in" class="rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md">
+          </label>
+
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-light-on-surface">Password</span>
+            <div class="relative">
+              <input id="admin-password" type="password" required value="••••••••••••" class="w-full rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md pr-10">
+              <button type="button" id="toggle-pw" aria-label="Toggle password visibility" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-light-on-surface-variant hover:text-light-on-surface cursor-pointer">
+                <span class="material-symbols-outlined text-[20px]">visibility</span>
+              </button>
+            </div>
+          </label>
+
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-light-on-surface">2FA Authenticator Code</span>
+            <input type="text" required maxlength="6" placeholder="482 910" class="rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md tracking-widest tabular-nums">
+          </label>
+
+          <button type="submit" class="mt-2 w-full py-2.5 px-gutter-md rounded bg-light-primary-container text-light-on-primary hover:opacity-95 font-label text-label-lg inline-flex items-center justify-center gap-2 cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified_user</span>
+            <span>Enter Admin Console</span>
+          </button>
+        </form>
+
+        <div id="login-status" hidden class="p-3 rounded-md bg-emerald-tint text-light-on-secondary-container font-label text-label-sm">
+          Session verified. Redirecting to Admin Overview...
+        </div>
+
+        <p class="font-body text-body-sm text-light-on-surface-variant border-t border-light-outline-variant/40 pt-gutter-md">
+          All administrative actions, user suspensions, and exports are recorded in the immutable Audit Log.
+        </p>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-[1200px] w-full mx-auto flex flex-wrap items-center justify-between gap-gutter-sm font-body text-body-sm text-light-on-primary-container/80">
+      <span>Pocket Pilot – Penny Paths · Operations v2.4</span>
+      <a href="#user-app" class="hover:text-light-on-primary underline">Return to Student App</a>
+    </footer>
+  </div>
+
+  <script>
+    const pw = document.getElementById('admin-password');
+    document.getElementById('toggle-pw').addEventListener('click', () => {
+      pw.type = pw.type === 'password' ? 'text' : 'password';
+    });
+    document.getElementById('admin-login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('login-status').hidden = false;
+    });
+  </script>
+
+
+</body></html>

@@ -1,0 +1,6 @@
+{
+  "name": "Pocket Pilot",
+  "description": "Student money manager with budgets, savings goals, recurring bills, challenges, analytics, and PocketPilot AI spending insights.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

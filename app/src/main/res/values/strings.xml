@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">Pocket Pilot</string>
+    <string name="app_tagline">Penny Paths</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="add_transaction">Add Entry</string>
+    <string name="export_csv">Export CSV</string>
+    <string name="load_starter_setup">Load Starter Campus Budget</string>
+    <string name="ai_coach_title">PocketPilot AI</string>
+    <string name="ai_generate_insight">Refresh Insight</string>
+    <string name="ai_ask_hint">Ask about your budget or savings...</string>
+    <string name="ai_send">Ask</string>
+    <string name="auth_headline">Take control of your student finances.</string>
+    <string name="auth_subtitle">Track campus expenses, plan monthly budgets, manage hostel bills, and grow your savings streaks with cloud sync across devices.</string>
+    <string name="auth_footer">Your data syncs securely to your private cloud account with Google Sign-In.</string>
+    <string name="empty_transactions">No entries logged for this month yet.</string>
+    <string name="empty_goals">No savings goals yet. Set your first target!</string>
+    <string name="empty_bills">No recurring bills added yet.</string>
+    <string name="empty_challenges">No active challenges yet. Start a savings streak!</string>
+    <string name="error_retry">Retry</string>
+</resources>
